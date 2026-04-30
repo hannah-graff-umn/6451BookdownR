@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Software Lesson 1 Creating Table 1 | 6451 Software Lessons - R</title>
+  <meta name="description" content="R software lessons for U of M’s PUBH 6451 class." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Software Lesson 1 Creating Table 1 | 6451 Software Lessons - R" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="R software lessons for U of M’s PUBH 6451 class." />
+  <meta name="github-repo" content="hannah-graff-umn/6451BookdownR" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Software Lesson 1 Creating Table 1 | 6451 Software Lessons - R" />
+  
+  <meta name="twitter:description" content="R software lessons for U of M’s PUBH 6451 class." />
+  
+
+
+
+<meta name="date" content="2026-04-19" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+<link rel="next" href="multiple-linear-regression-part-1.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Pubh 6451 Software Lessons - R</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="1" data-path="creating-table-1.html"><a href="creating-table-1.html"><i class="fa fa-check"></i><b>1</b> Creating Table 1</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="creating-table-1.html"><a href="creating-table-1.html#dataset"><i class="fa fa-check"></i><b>1.1</b> Dataset</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="creating-table-1.html"><a href="creating-table-1.html#importing-data"><i class="fa fa-check"></i><b>1.1.1</b> Importing data</a></li>
+<li class="chapter" data-level="1.1.2" data-path="creating-table-1.html"><a href="creating-table-1.html#examine-the-dataset"><i class="fa fa-check"></i><b>1.1.2</b> Examine the dataset</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="creating-table-1.html"><a href="creating-table-1.html#creating-table-1-1"><i class="fa fa-check"></i><b>1.2</b> Creating Table 1</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="creating-table-1.html"><a href="creating-table-1.html#step-1-identify-the-relevant-variables-to-include-in-table-1"><i class="fa fa-check"></i><b>1.2.1</b> Step 1: Identify the relevant variables to include in Table 1</a></li>
+<li class="chapter" data-level="1.2.2" data-path="creating-table-1.html"><a href="creating-table-1.html#step-2-determine-which-variables-are-continuous-and-which-are-categorical"><i class="fa fa-check"></i><b>1.2.2</b> Step 2: Determine which variables are continuous and which are categorical</a></li>
+<li class="chapter" data-level="1.2.3" data-path="creating-table-1.html"><a href="creating-table-1.html#step-3-format-the-values-of-the-categorical-variables-optional"><i class="fa fa-check"></i><b>1.2.3</b> Step 3: Format the values of the categorical variables (optional)</a></li>
+<li class="chapter" data-level="1.2.4" data-path="creating-table-1.html"><a href="creating-table-1.html#step-4-create-table-1"><i class="fa fa-check"></i><b>1.2.4</b> Step 4: Create Table 1</a></li>
+<li class="chapter" data-level="1.2.5" data-path="creating-table-1.html"><a href="creating-table-1.html#step-5-export-table-1-to-word-doc"><i class="fa fa-check"></i><b>1.2.5</b> Step 5: Export Table 1 to Word Doc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html"><i class="fa fa-check"></i><b>2</b> Multiple Linear Regression, Part 1</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html#dataset-1"><i class="fa fa-check"></i><b>2.1</b> Dataset</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html#multiple-linear-regression"><i class="fa fa-check"></i><b>2.1.1</b> Multiple linear regression</a></li>
+<li class="chapter" data-level="2.1.2" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html#fit-multiple-linear-regression-model"><i class="fa fa-check"></i><b>2.1.2</b> Fit multiple linear regression model</a></li>
+<li class="chapter" data-level="2.1.3" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html#set-the-reference-group-for-a-categorical-predictor"><i class="fa fa-check"></i><b>2.1.3</b> Set the reference group for a categorical predictor</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="multiple-linear-regression-part-2.html"><a href="multiple-linear-regression-part-2.html"><i class="fa fa-check"></i><b>3</b> Multiple Linear Regression, Part 2</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="multiple-linear-regression-part-2.html"><a href="multiple-linear-regression-part-2.html#dataset-2"><i class="fa fa-check"></i><b>3.1</b> Dataset</a></li>
+<li class="chapter" data-level="3.2" data-path="multiple-linear-regression-part-2.html"><a href="multiple-linear-regression-part-2.html#multicategorical-predictors"><i class="fa fa-check"></i><b>3.2</b> Multicategorical Predictors</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="multiple-linear-regression-part-2.html"><a href="multiple-linear-regression-part-2.html#conduct-overall-test-for-multicategorical-predictors"><i class="fa fa-check"></i><b>3.2.1</b> Conduct overall test for multicategorical predictors</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html"><i class="fa fa-check"></i><b>4</b> Multiple Linear Regression, Part 3</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#dataset-3"><i class="fa fa-check"></i><b>4.1</b> Dataset</a></li>
+<li class="chapter" data-level="4.2" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#model-diagnostics"><i class="fa fa-check"></i><b>4.2</b> Model Diagnostics</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#calculate-measures-of-model-fit"><i class="fa fa-check"></i><b>4.2.1</b> Calculate measures of model fit</a></li>
+<li class="chapter" data-level="4.2.2" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#check-for-outliers"><i class="fa fa-check"></i><b>4.2.2</b> Check for outliers</a></li>
+<li class="chapter" data-level="4.2.3" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#check-for-influential-observations"><i class="fa fa-check"></i><b>4.2.3</b> Check for influential observations</a></li>
+<li class="chapter" data-level="4.2.4" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#collinearity-and-multicollinearity"><i class="fa fa-check"></i><b>4.2.4</b> Collinearity and multicollinearity</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html"><i class="fa fa-check"></i><b>5</b> Multiple Linear Regression, Part 4</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#dataset-4"><i class="fa fa-check"></i><b>5.1</b> Dataset</a></li>
+<li class="chapter" data-level="5.2" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#interactions"><i class="fa fa-check"></i><b>5.2</b> Interactions</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#interaction-between-one-binary-and-one-continuous-predictor"><i class="fa fa-check"></i><b>5.2.1</b> Interaction between one binary and one continuous predictor</a></li>
+<li class="chapter" data-level="5.2.2" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#collapse-categories-in-a-categorical-variable"><i class="fa fa-check"></i><b>5.2.2</b> Collapse categories in a categorical variable</a></li>
+<li class="chapter" data-level="5.2.3" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#create-interaction-plot"><i class="fa fa-check"></i><b>5.2.3</b> Create interaction plot</a></li>
+<li class="chapter" data-level="5.2.4" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#fit-a-model-with-interaction-term"><i class="fa fa-check"></i><b>5.2.4</b> Fit a model with interaction term</a></li>
+<li class="chapter" data-level="5.2.5" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#interaction-between-two-binary-predictors"><i class="fa fa-check"></i><b>5.2.5</b> Interaction between two binary predictors</a></li>
+<li class="chapter" data-level="5.2.6" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#create-interaction-plot-1"><i class="fa fa-check"></i><b>5.2.6</b> Create interaction plot</a></li>
+<li class="chapter" data-level="5.2.7" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#fit-a-model-with-interaction-term-1"><i class="fa fa-check"></i><b>5.2.7</b> Fit a model with interaction term</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="logistic-regression.html"><a href="logistic-regression.html"><i class="fa fa-check"></i><b>6</b> Logistic Regression</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="logistic-regression.html"><a href="logistic-regression.html#dataset-5"><i class="fa fa-check"></i><b>6.1</b> Dataset</a></li>
+<li class="chapter" data-level="6.2" data-path="logistic-regression.html"><a href="logistic-regression.html#logistic-regression-1"><i class="fa fa-check"></i><b>6.2</b> Logistic Regression</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="logistic-regression.html"><a href="logistic-regression.html#fit-logistic-regression-model"><i class="fa fa-check"></i><b>6.2.1</b> Fit logistic regression model</a></li>
+<li class="chapter" data-level="6.2.2" data-path="logistic-regression.html"><a href="logistic-regression.html#evaluate-model-diagnostics"><i class="fa fa-check"></i><b>6.2.2</b> Evaluate model diagnostics</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="survival-analysis.html"><a href="survival-analysis.html"><i class="fa fa-check"></i><b>7</b> Survival Analysis</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="survival-analysis.html"><a href="survival-analysis.html#dataset-6"><i class="fa fa-check"></i><b>7.1</b> Dataset</a></li>
+<li class="chapter" data-level="7.2" data-path="survival-analysis.html"><a href="survival-analysis.html#survival-analysis-1"><i class="fa fa-check"></i><b>7.2</b> Survival Analysis</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="survival-analysis.html"><a href="survival-analysis.html#create-kaplan-meier-survival-curve"><i class="fa fa-check"></i><b>7.2.1</b> Create Kaplan-Meier survival curve</a></li>
+<li class="chapter" data-level="7.2.2" data-path="survival-analysis.html"><a href="survival-analysis.html#compute-quantile-e.g.-median-survival-times"><i class="fa fa-check"></i><b>7.2.2</b> Compute quantile (e.g., median) survival time(s)</a></li>
+<li class="chapter" data-level="7.2.3" data-path="survival-analysis.html"><a href="survival-analysis.html#compute-survival-at-specific-time-points"><i class="fa fa-check"></i><b>7.2.3</b> Compute survival at specific time points</a></li>
+<li class="chapter" data-level="7.2.4" data-path="survival-analysis.html"><a href="survival-analysis.html#conduct-hypothesis-test-for-comparing-two-groups-on-time-to-event-outcome"><i class="fa fa-check"></i><b>7.2.4</b> Conduct hypothesis test for comparing two groups on time-to-event outcome</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html"><i class="fa fa-check"></i><b>8</b> Proportional Hazards Regression</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#dataset-7"><i class="fa fa-check"></i><b>8.1</b> Dataset</a></li>
+<li class="chapter" data-level="8.2" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#exploratory-data-analysis"><i class="fa fa-check"></i><b>8.2</b> Exploratory Data Analysis</a></li>
+<li class="chapter" data-level="8.3" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#model-fitting"><i class="fa fa-check"></i><b>8.3</b> Model Fitting</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#model-1-cox-proportional-hazards-regression-with-a-categorical-predictor"><i class="fa fa-check"></i><b>8.3.1</b> Model 1: Cox proportional hazards regression with a categorical predictor</a></li>
+<li class="chapter" data-level="8.3.2" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#model-2-multiple-cox-proportional-hazards-regression"><i class="fa fa-check"></i><b>8.3.2</b> Model 2: Multiple Cox proportional hazards regression</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="project-1.html"><a href="project-1.html"><i class="fa fa-check"></i><b>9</b> Project 1</a></li>
+<li class="chapter" data-level="10" data-path="poisson-regression.html"><a href="poisson-regression.html"><i class="fa fa-check"></i><b>10</b> Poisson Regression</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="poisson-regression.html"><a href="poisson-regression.html#datasets"><i class="fa fa-check"></i><b>10.1</b> Datasets</a>
+<ul>
+<li class="chapter" data-level="10.1.1" data-path="poisson-regression.html"><a href="poisson-regression.html#dataset-1-lung-health-study"><i class="fa fa-check"></i><b>10.1.1</b> Dataset #1: Lung Health Study</a></li>
+<li class="chapter" data-level="10.1.2" data-path="poisson-regression.html"><a href="poisson-regression.html#dataset-2-canadian-smoking-and-death-study"><i class="fa fa-check"></i><b>10.1.2</b> Dataset #2: Canadian Smoking and Death Study</a></li>
+</ul></li>
+<li class="chapter" data-level="10.2" data-path="poisson-regression.html"><a href="poisson-regression.html#data-cleaning"><i class="fa fa-check"></i><b>10.2</b> Data cleaning</a>
+<ul>
+<li class="chapter" data-level="10.2.1" data-path="poisson-regression.html"><a href="poisson-regression.html#creating-the-cigsyr3-variable-in-lhs-dataset"><i class="fa fa-check"></i><b>10.2.1</b> Creating the <code>cigsYr3</code> variable in lhs dataset</a></li>
+</ul></li>
+<li class="chapter" data-level="10.3" data-path="poisson-regression.html"><a href="poisson-regression.html#model-fitting-1"><i class="fa fa-check"></i><b>10.3</b> Model Fitting</a>
+<ul>
+<li class="chapter" data-level="10.3.1" data-path="poisson-regression.html"><a href="poisson-regression.html#model-1-count-data-with-a-fixed-denominator"><i class="fa fa-check"></i><b>10.3.1</b> Model 1: Count data with a fixed denominator</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="poisson-regression.html"><a href="poisson-regression.html#model-evaluation"><i class="fa fa-check"></i><b>10.4</b> Model Evaluation</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="poisson-regression.html"><a href="poisson-regression.html#models-for-overdispersed-data"><i class="fa fa-check"></i><b>10.4.1</b> Models for overdispersed data</a></li>
+<li class="chapter" data-level="10.4.2" data-path="poisson-regression.html"><a href="poisson-regression.html#model-2-binary-data-with-a-variable-denominator-offset-term"><i class="fa fa-check"></i><b>10.4.2</b> Model 2: Binary data with a variable denominator (offset term)</a></li>
+<li class="chapter" data-level="10.4.3" data-path="poisson-regression.html"><a href="poisson-regression.html#model-3-binary-data-with-a-variable-denominator-and-a-covariate"><i class="fa fa-check"></i><b>10.4.3</b> Model 3: Binary data with a variable denominator and a covariate</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="other-regression.html"><a href="other-regression.html"><i class="fa fa-check"></i><b>11</b> Other Regression</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="other-regression.html"><a href="other-regression.html#dataset-8"><i class="fa fa-check"></i><b>11.1</b> Dataset</a></li>
+<li class="chapter" data-level="11.2" data-path="other-regression.html"><a href="other-regression.html#log-binomial-ordinal-regression"><i class="fa fa-check"></i><b>11.2</b> Log-Binomial &amp; Ordinal Regression</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="other-regression.html"><a href="other-regression.html#log-binomial-regression"><i class="fa fa-check"></i><b>11.2.1</b> Log-Binomial Regression</a></li>
+<li class="chapter" data-level="11.2.2" data-path="other-regression.html"><a href="other-regression.html#data-cleaning-1"><i class="fa fa-check"></i><b>11.2.2</b> Data cleaning</a></li>
+<li class="chapter" data-level="11.2.3" data-path="other-regression.html"><a href="other-regression.html#log-binomial-regression-model"><i class="fa fa-check"></i><b>11.2.3</b> Log-Binomial Regression Model</a></li>
+<li class="chapter" data-level="11.2.4" data-path="other-regression.html"><a href="other-regression.html#estimate-effect-of-predictors-1"><i class="fa fa-check"></i><b>11.2.4</b> Estimate effect of predictors</a></li>
+<li class="chapter" data-level="11.2.5" data-path="other-regression.html"><a href="other-regression.html#relative-risk"><i class="fa fa-check"></i><b>11.2.5</b> Relative Risk</a></li>
+<li class="chapter" data-level="11.2.6" data-path="other-regression.html"><a href="other-regression.html#predicted-risk"><i class="fa fa-check"></i><b>11.2.6</b> Predicted Risk</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="other-regression.html"><a href="other-regression.html#ordinal-regression"><i class="fa fa-check"></i><b>11.3</b> Ordinal Regression</a>
+<ul>
+<li class="chapter" data-level="11.3.1" data-path="other-regression.html"><a href="other-regression.html#data-cleaning-2"><i class="fa fa-check"></i><b>11.3.1</b> Data cleaning</a></li>
+<li class="chapter" data-level="11.3.2" data-path="other-regression.html"><a href="other-regression.html#ordinal-regression-model"><i class="fa fa-check"></i><b>11.3.2</b> Ordinal Regression Model</a></li>
+<li class="chapter" data-level="11.3.3" data-path="other-regression.html"><a href="other-regression.html#estimate-effect-of-predictors-2"><i class="fa fa-check"></i><b>11.3.3</b> Estimate effect of predictors</a></li>
+<li class="chapter" data-level="11.3.4" data-path="other-regression.html"><a href="other-regression.html#common-odds-ratio"><i class="fa fa-check"></i><b>11.3.4</b> Common Odds Ratio</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html"><i class="fa fa-check"></i><b>12</b> Sample Size and Power</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#introduction-1"><i class="fa fa-check"></i><b>12.1</b> Introduction</a></li>
+<li class="chapter" data-level="12.2" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#methods"><i class="fa fa-check"></i><b>12.2</b> Methods</a></li>
+<li class="chapter" data-level="12.3" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#differences-in-group-means"><i class="fa fa-check"></i><b>12.3</b> Differences in Group Means</a>
+<ul>
+<li class="chapter" data-level="12.3.1" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#estimating-sample-sizes"><i class="fa fa-check"></i><b>12.3.1</b> Estimating sample sizes</a></li>
+<li class="chapter" data-level="12.3.2" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-a-power-curve-for-one-mcid"><i class="fa fa-check"></i><b>12.3.2</b> Creating a power curve for one MCID</a></li>
+<li class="chapter" data-level="12.3.3" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-a-power-table-for-one-mcid"><i class="fa fa-check"></i><b>12.3.3</b> Creating a power table for one MCID</a></li>
+<li class="chapter" data-level="12.3.4" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-power-curves-to-compare-two-different-mcids"><i class="fa fa-check"></i><b>12.3.4</b> Creating power curves to compare two different MCIDs</a></li>
+</ul></li>
+<li class="chapter" data-level="12.4" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#differences-in-group-proportions"><i class="fa fa-check"></i><b>12.4</b> Differences in Group Proportions</a>
+<ul>
+<li class="chapter" data-level="12.4.1" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-a-power-curve-for-one-mcid-1"><i class="fa fa-check"></i><b>12.4.1</b> Creating a power curve for one MCID</a></li>
+<li class="chapter" data-level="12.4.2" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-a-power-table-for-one-mcid-1"><i class="fa fa-check"></i><b>12.4.2</b> Creating a power table for one MCID</a></li>
+<li class="chapter" data-level="12.4.3" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-power-curves-and-tables-to-compare-two-different-mcids"><i class="fa fa-check"></i><b>12.4.3</b> Creating power curves and tables to compare two different MCIDs</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">6451 Software Lessons - R</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="creating-table-1" class="section level1 hasAnchor" number="1">
+<h1><span class="header-section-number">Software Lesson 1</span> Creating Table 1<a href="creating-table-1.html#creating-table-1" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div class="graybox">
+<p><font size="4"><strong>Goals</strong></font></p>
+<p>The goal of this software lesson is to learn how to</p>
+<ul>
+<li>create “Table 1” for a report or manuscript.</li>
+<li>examine the missingness of the variables in the dataset.</li>
+</ul>
+</div>
+<p><br></p>
+<div class="greenbox">
+<p><font size="4"><strong>Required Packages</strong></font></p>
+<p>You will need to install and load the following packages in R for this software lesson:</p>
+<ul>
+<li><code>gtsummary</code></li>
+<li><code>flextable</code></li>
+</ul>
+</div>
+<div id="dataset" class="section level2 hasAnchor" number="1.1">
+<h2><span class="header-section-number">1.1</span> Dataset<a href="creating-table-1.html#dataset" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In this software lesson, you will use the Rheumatoid Arthritis dataset. The dataset, data dictionary, and dataset introduction can be found on Canvas, titled <em>RheumArth.csv</em>, <em>RheumArth Data Dictionary.pdf</em>, and <em>RheumArth Data Introduction.pdf</em>, respectively.</p>
+<div id="importing-data" class="section level3 hasAnchor" number="1.1.1">
+<h3><span class="header-section-number">1.1.1</span> Importing data<a href="creating-table-1.html#importing-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Recall that there are two ways of importing the data.</p>
+<p><strong>Option #1</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="creating-table-1.html#cb1-1" tabindex="-1"></a>rheum_arth <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">file =</span> <span class="fu">file.choose</span>(), <span class="at">header =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p>This prompt will open a window that you can use to find the data on your computer.</p>
+<p><strong>Option #2</strong> (R Studio only):</p>
+<ul>
+<li><p>Go to <em>File -&gt; Import Dataset -&gt; From Text (base)…</em></p></li>
+<li><p>Browse your computer for the location of the CSV file (<em>RheumArth.csv</em>, in this situation), select the file, and click <em>Open</em>.</p></li>
+<li><p>In the new window, give your dataset a name (e.g., rheum_arth), make sure the option for Header is selected <strong>Yes</strong>, and click <em>Import</em>.</p></li>
+</ul>
+</div>
+<div id="examine-the-dataset" class="section level3 hasAnchor" number="1.1.2">
+<h3><span class="header-section-number">1.1.2</span> Examine the dataset<a href="creating-table-1.html#examine-the-dataset" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Make sure to view your imported dataset and explore the variables (e.g., variable type, missingness, min/max for unusual values) before you begin any analyses to make sure it was imported properly.</p>
+<p>In the previous course (PubH 6450: Biostatistics 1), you learned how to examine the dataset and carry out exploratory data analysis. However, you may not have explicitly learned how to examine the missingness of the variables.</p>
+<ul>
+<li>To count the number of missing values in each variable, use the <code>colSums()</code> function (to count down the columns) and the <code>is.na()</code> function (to flag the missing observations) on the dataset:</li>
+</ul>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="creating-table-1.html#cb2-1" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(rheum_arth))</span></code></pre></div>
+<p>The output displays the variable names in the dataset and the counts of missing observations under each variable name.</p>
+</div>
+</div>
+<div id="creating-table-1-1" class="section level2 hasAnchor" number="1.2">
+<h2><span class="header-section-number">1.2</span> Creating Table 1<a href="creating-table-1.html#creating-table-1-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Previously, when you would calculate summary statistics for many variables, you would run multiple lines of the same code for all the variables of interest and then manually type those values into a table in a separate document. As you progress in your coding abilities, it’s important to start using best coding practices, and one of those is reproducibility. It’s better to let the computer do the work and produce the output you need with minimal copy-and-pasting. In this class, when you have to make a “large” table of summary statistics (i.e., Table 1), use a function that will do all of the work for you.</p>
+<p>Recall that the purpose of Table 1 is to summarize demographic, baseline, clinical, and other relevant variables for the participants in the study, overall and/or by exposure/intervention groups.</p>
+<div class="bluebox">
+<p><font size="4"><strong>Additional Resources</strong></font></p>
+<p>For additional resources on Table 1, see:</p>
+<ul>
+<li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6773463/">Who is in this study, anyway? Guidelines for a useful Table 1 </a> (Hayes-Larson et al. 2019)</li>
+<li><a href="https://blog.uvm.edu/tbplante/2022/07/05/part-5-baseline-characteristics-in-a-table-1/"> Baseline Characteristics in a Table 1 </a> (University of Vermont)</li>
+<li><a href="https://www.goodreports.org/reporting-checklists/consort/info/#15"> CONSORT Guidelines for Baseline Data </a> (#15)</li>
+<li><a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0040297"> STROBE Guidelines Explanation and Elaboration </a> (see #14(a). Descriptive Data)</li>
+</ul>
+</div>
+<p><br></p>
+<p>When creating Table 1, there are several steps that you need to work through.</p>
+<div id="step-1-identify-the-relevant-variables-to-include-in-table-1" class="section level3 hasAnchor" number="1.2.1">
+<h3><span class="header-section-number">1.2.1</span> Step 1: Identify the relevant variables to include in Table 1<a href="creating-table-1.html#step-1-identify-the-relevant-variables-to-include-in-table-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>First, identify the relevant variables to include in Table 1, both the ones in the rows and the one(s) in the columns.</p>
+<ul>
+<li><p><strong>Rows</strong>: The variables presented in the rows of Table 1 are a subset of ones in the dataset, focusing on demographic, baseline, and clinical characteristics and sometimes the exploratory variables of interest in the research question.</p></li>
+<li><p><strong>Columns</strong>: The variable(s) presented in the columns of Table 1 are overall and/or by groups. For randomized clinical trials (RCTs), ALWAYS have column for the intervention groups. For observational studies, have a column for exposure groups (if relevant) or by cases/controls (for a case-control study).</p></li>
+</ul>
+<p>Suppose for the Rheumatoid Arthritis study, you are interested investigating whether there is a difference in disease activity measurements and treatments by age groups (elderly vs. young patients).</p>
+<p>In this scenario, your Table 1 might summarize 10 variables by age group (<code>AgeGp</code>):</p>
+<ul>
+<li><p>available baseline characteristics (i.e., <code>Sex</code>; years since rheumatoid arthritis diagnosis <code>Yrs_From_Dx</code>), and also</p></li>
+<li><p>disease activity measurements (i.e., Clinical Disease Activity Indicator value <code>CDAI</code>; CDAI measurement status <code>CDAI_YN</code>; disease activity score value <code>DAS_28</code>; DAS measurement status <code>DAS28_YN</code>) and</p></li>
+<li><p>treatment indicators (steroid treatment status <code>Steroids_GT_5</code>; disease modifying anti-rheumatic treatment status <code>DMARDs</code>; biologic agent status <code>Biologics</code>; synthetic DMARDs status <code>sDMARDS</code>).</p></li>
+</ul>
+</div>
+<div id="step-2-determine-which-variables-are-continuous-and-which-are-categorical" class="section level3 hasAnchor" number="1.2.2">
+<h3><span class="header-section-number">1.2.2</span> Step 2: Determine which variables are continuous and which are categorical<a href="creating-table-1.html#step-2-determine-which-variables-are-continuous-and-which-are-categorical" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The summary statistics that are calculated depend on the type of variable, but there are at least two values for each variable.</p>
+<ul>
+<li><p>For continuous variables, the summary statistics include a measure of center and a measure of spread, so this might be mean + SD (for symmetric data) or median + IQR (for skewed data). Be sure to plot the continuous variable(s) (e.g., boxplot, histogram) prior to creating Table 1 to understand the appropriate summary statistics to use.</p></li>
+<li><p>For categorical variables, the summary statistics are count (n) + proportion or percent.</p></li>
+</ul>
+<p>For the Rheumatoid Arthritis study, three of the variables in Table 1 are continuous: <code>Yrs_From_Dx</code>, <code>CDAI</code>, and <code>DAS_28</code> (and the rest are categorical variables). If you plot these variables using code learned from the previous course, you will see that they all have skewed distributions so the most appropriate summary statistics for these variables are median + IQR.</p>
+<p>As previously mentioned, you should examine the dataset right after you import the dataset, which includes checking to see if R is denoting the variable types as you intend (e.g., <code>str(dataset)</code>). In particular, you need to check that the categorical variables are denoted as a factor or character variable type to make sure the appropriate statistics are calculated for each variable in Table 1. If you find that some of the categorical variables are labeled as an integer or number, then they need to modified to be the right variable type prior to Table 1.</p>
+<p>For the Rheumatoid Arthritis study, if you use code to examine the variable types in the dataset, you see that all of the categorical variables in Table 1 are denoted as integers, so these will need to be modified to the correct variable type.</p>
+<ul>
+<li>To modify categorical variables to be denoted correctly in R,
+<ul>
+<li>first, create a new object (e.g., <code>myCatVars</code>), followed by the assignment operator (<code>&lt;-</code>), and then the <code>c()</code> function that contains the names of the categorical variables you wish to modify, and</li>
+<li>then, in a new line, specify the name of the dataset and in brackets after the comma, the name of the object of categorical variable names (i.e., <code>myCatVars</code>) to modify those existing variables (in the columns) in the dataset. Then have the assignment operator (<code>&lt;-</code>) and use the <code>lapply()</code> function, specifying the dataset and the specific columns of interest (in brackets after the comma) followed by the operation of how we want to change those columns (i.e., <code>factor</code>):</li>
+</ul></li>
+</ul>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="creating-table-1.html#cb3-1" tabindex="-1"></a>myCatVars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Sex&quot;</span>, <span class="st">&quot;CDAI_YN&quot;</span>, <span class="st">&quot;DAS28_YN&quot;</span>,</span>
+<span id="cb3-2"><a href="creating-table-1.html#cb3-2" tabindex="-1"></a>               <span class="st">&quot;Steroids_GT_5&quot;</span>, <span class="st">&quot;DMARDs&quot;</span>, <span class="st">&quot;Biologics&quot;</span>, <span class="st">&quot;sDMARDS&quot;</span>)</span>
+<span id="cb3-3"><a href="creating-table-1.html#cb3-3" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="creating-table-1.html#cb3-4" tabindex="-1"></a>rheum_arth[ , myCatVars] <span class="ot">&lt;-</span> <span class="fu">lapply</span>(rheum_arth[ , myCatVars], factor)</span></code></pre></div>
+<p>Be sure to check that the code carried out the task as you intended (i.e., <code>str(dataset)</code>).</p>
+</div>
+<div id="step-3-format-the-values-of-the-categorical-variables-optional" class="section level3 hasAnchor" number="1.2.3">
+<h3><span class="header-section-number">1.2.3</span> Step 3: Format the values of the categorical variables (optional)<a href="creating-table-1.html#step-3-format-the-values-of-the-categorical-variables-optional" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Prior to creating Table 1, it can be helpful to format the values of the categorical variables to be how you want them displayed in the table.</p>
+<ul>
+<li>To change labels of a categorical variable, first, create a new variable in the data set (e.g., <code>rheum_arth$AgeGp1</code>), followed by the assignment operator (&lt;-), and then use the <code>factor()</code> function, specifying the variable of interest (e.g., <code>rheum_arth$AgeGp</code>), the current categories of the variable (e.g., <code>levels=c(1, 2)</code>), and the modified categories of the variable in the same order as in the <code>levels=</code> argument (e.g., <code>labels=c("40 to 70 years (control)","75+ years (elderly)")</code>):</li>
+</ul>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="creating-table-1.html#cb4-1" tabindex="-1"></a>rheum_arth<span class="sc">$</span>AgeGp1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rheum_arth<span class="sc">$</span>AgeGp,</span>
+<span id="cb4-2"><a href="creating-table-1.html#cb4-2" tabindex="-1"></a>                   <span class="at">levels=</span><span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb4-3"><a href="creating-table-1.html#cb4-3" tabindex="-1"></a>                   <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;40 to 70 years (control)&quot;</span>,<span class="st">&quot;75+ years (elderly)&quot;</span>))</span>
+<span id="cb4-4"><a href="creating-table-1.html#cb4-4" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="creating-table-1.html#cb4-5" tabindex="-1"></a>rheum_arth<span class="sc">$</span>Sex1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rheum_arth<span class="sc">$</span>Sex,</span>
+<span id="cb4-6"><a href="creating-table-1.html#cb4-6" tabindex="-1"></a>                   <span class="at">levels=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb4-7"><a href="creating-table-1.html#cb4-7" tabindex="-1"></a>                   <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;Female&quot;</span>,<span class="st">&quot;Male&quot;</span>))</span>
+<span id="cb4-8"><a href="creating-table-1.html#cb4-8" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="creating-table-1.html#cb4-9" tabindex="-1"></a>rheum_arth<span class="sc">$</span>CDAI_YN1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rheum_arth<span class="sc">$</span>CDAI_YN,</span>
+<span id="cb4-10"><a href="creating-table-1.html#cb4-10" tabindex="-1"></a>                   <span class="at">levels=</span><span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb4-11"><a href="creating-table-1.html#cb4-11" tabindex="-1"></a>                   <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;No&quot;</span>,<span class="st">&quot;Yes&quot;</span>))</span>
+<span id="cb4-12"><a href="creating-table-1.html#cb4-12" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="creating-table-1.html#cb4-13" tabindex="-1"></a>rheum_arth<span class="sc">$</span>DAS28_YN1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rheum_arth<span class="sc">$</span>DAS28_YN,</span>
+<span id="cb4-14"><a href="creating-table-1.html#cb4-14" tabindex="-1"></a>                   <span class="at">levels=</span><span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span id="cb4-15"><a href="creating-table-1.html#cb4-15" tabindex="-1"></a>                   <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;No&quot;</span>,<span class="st">&quot;Yes&quot;</span>))</span>
+<span id="cb4-16"><a href="creating-table-1.html#cb4-16" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="creating-table-1.html#cb4-17" tabindex="-1"></a>rheum_arth<span class="sc">$</span>Steroids_GT_5_1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rheum_arth<span class="sc">$</span>Steroids_GT_5,</span>
+<span id="cb4-18"><a href="creating-table-1.html#cb4-18" tabindex="-1"></a>                   <span class="at">levels=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb4-19"><a href="creating-table-1.html#cb4-19" tabindex="-1"></a>                   <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;No&quot;</span>,<span class="st">&quot;Yes&quot;</span>))</span>
+<span id="cb4-20"><a href="creating-table-1.html#cb4-20" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="creating-table-1.html#cb4-21" tabindex="-1"></a>rheum_arth<span class="sc">$</span>DMARDs1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rheum_arth<span class="sc">$</span>DMARDs,</span>
+<span id="cb4-22"><a href="creating-table-1.html#cb4-22" tabindex="-1"></a>                   <span class="at">levels=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb4-23"><a href="creating-table-1.html#cb4-23" tabindex="-1"></a>                   <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;No&quot;</span>,<span class="st">&quot;Yes&quot;</span>))</span>
+<span id="cb4-24"><a href="creating-table-1.html#cb4-24" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="creating-table-1.html#cb4-25" tabindex="-1"></a>rheum_arth<span class="sc">$</span>Biologics1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rheum_arth<span class="sc">$</span>Biologics,</span>
+<span id="cb4-26"><a href="creating-table-1.html#cb4-26" tabindex="-1"></a>                   <span class="at">levels=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb4-27"><a href="creating-table-1.html#cb4-27" tabindex="-1"></a>                   <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;No&quot;</span>,<span class="st">&quot;Yes&quot;</span>))</span>
+<span id="cb4-28"><a href="creating-table-1.html#cb4-28" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="creating-table-1.html#cb4-29" tabindex="-1"></a>rheum_arth<span class="sc">$</span>sDMARDS1 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rheum_arth<span class="sc">$</span>sDMARDS,</span>
+<span id="cb4-30"><a href="creating-table-1.html#cb4-30" tabindex="-1"></a>                   <span class="at">levels=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb4-31"><a href="creating-table-1.html#cb4-31" tabindex="-1"></a>                   <span class="at">labels=</span><span class="fu">c</span>(<span class="st">&quot;No&quot;</span>,<span class="st">&quot;Yes&quot;</span>))</span></code></pre></div>
+<p>As before, be sure to check to make sure the code carried out the task as you intended (i.e., <code>str(dataset)</code>; <code>table(dataset$var, dataset$var1)</code>).</p>
+</div>
+<div id="step-4-create-table-1" class="section level3 hasAnchor" number="1.2.4">
+<h3><span class="header-section-number">1.2.4</span> Step 4: Create Table 1<a href="creating-table-1.html#step-4-create-table-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>To create Table 1, save the Table 1 information into an object for exporting ease in next step (e.g., <code>myTable1 &lt;-</code>) and then use the <code>tbl_summary()</code> function from the <code>{gtsummary}</code> package, specifying
+<ul>
+<li>the name of the dataset (<code>data =</code>),</li>
+<li>the variable names for the rows in the table (<code>include = c(var1, var2)</code>),</li>
+<li>(optional) the groups you want to compare in the columns (<code>by =</code>),</li>
+<li>(optional) all dichotomous categories to be displayed (<code>type = all_dichotomous() ~ "categorical"</code>),</li>
+<li>(optional) what statistics you want to calculate (<code>statistics =</code>). By default, variables that are denoted as factors or character types will be summarized as <span class="math inline">\(n\)</span> <span class="math inline">\((\%)\)</span> and continuous variables will be summarized as <span class="math inline">\(median\)</span> <span class="math inline">\((Q1, Q3)\)</span>. Code is shown on how to change the statistics for continuous variables to <span class="math inline">\(mean\)</span> <span class="math inline">\((sd)\)</span> (Note: it’s currently commented out, but the <code>#</code> can be removed at the start of the line if you need to use it in the future), and</li>
+<li>other (optional) arguments or functions if you want to customize the table (e.g., <code>label = list(var1 ~ "variable label", var2 ~ "variable label")</code> to customize the variable labels in the table; <code>missing = "no"</code> to suppress displaying missing information; <code>digits =</code> to customize the number of decimal places displayed; <code>add_n()</code> to add a column with total number of non-missing observations for each variable; <code>add_overall()</code> to add a column with overall summary statistics; <code>modify_header(label = "")</code> to suppress header above row variables; <code>modify_spanning_header()</code> to add a spanning header above the grouping variable columns; <code>add_stat_label()</code> to move statistics labels to be in the rows (rather than in the footnote); <code>bold_labels()</code> to bold column and row labels):</li>
+</ul></li>
+</ul>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="creating-table-1.html#cb5-1" tabindex="-1"></a>myTable1 <span class="ot">&lt;-</span> <span class="fu">tbl_summary</span>(<span class="at">data =</span> rheum_arth,</span>
+<span id="cb5-2"><a href="creating-table-1.html#cb5-2" tabindex="-1"></a>    <span class="at">include =</span> <span class="fu">c</span>(Sex1, Yrs_From_Dx, CDAI, CDAI_YN1, DAS_28, DAS28_YN1,</span>
+<span id="cb5-3"><a href="creating-table-1.html#cb5-3" tabindex="-1"></a>                Steroids_GT_5_1, DMARDs1, Biologics1, sDMARDS1),</span>
+<span id="cb5-4"><a href="creating-table-1.html#cb5-4" tabindex="-1"></a>    </span>
+<span id="cb5-5"><a href="creating-table-1.html#cb5-5" tabindex="-1"></a>    <span class="at">by =</span> AgeGp1, <span class="co"># split table by group</span></span>
+<span id="cb5-6"><a href="creating-table-1.html#cb5-6" tabindex="-1"></a>    </span>
+<span id="cb5-7"><a href="creating-table-1.html#cb5-7" tabindex="-1"></a>    <span class="at">type =</span> <span class="fu">all_dichotomous</span>() <span class="sc">~</span> <span class="st">&quot;categorical&quot;</span>, <span class="co"># display all categorical levels </span></span>
+<span id="cb5-8"><a href="creating-table-1.html#cb5-8" tabindex="-1"></a>   </span>
+<span id="cb5-9"><a href="creating-table-1.html#cb5-9" tabindex="-1"></a>    <span class="co"># statistic = list(</span></span>
+<span id="cb5-10"><a href="creating-table-1.html#cb5-10" tabindex="-1"></a>    <span class="co">#          Yrs_From_Dx ~ &quot;{mean} ({sd})&quot;, </span></span>
+<span id="cb5-11"><a href="creating-table-1.html#cb5-11" tabindex="-1"></a>    <span class="co">#          CDAI ~ &quot;{mean} ({sd})&quot;), #to change statistics </span></span>
+<span id="cb5-12"><a href="creating-table-1.html#cb5-12" tabindex="-1"></a>                              <span class="co"># for all continuous variables to mean (SD)</span></span>
+<span id="cb5-13"><a href="creating-table-1.html#cb5-13" tabindex="-1"></a>    </span>
+<span id="cb5-14"><a href="creating-table-1.html#cb5-14" tabindex="-1"></a>   <span class="at">label =</span> <span class="fu">list</span>(</span>
+<span id="cb5-15"><a href="creating-table-1.html#cb5-15" tabindex="-1"></a>            Sex1 <span class="sc">~</span> <span class="st">&quot;Sex&quot;</span>, </span>
+<span id="cb5-16"><a href="creating-table-1.html#cb5-16" tabindex="-1"></a>            Yrs_From_Dx <span class="sc">~</span> <span class="st">&quot;Years since Diagnosis&quot;</span>,</span>
+<span id="cb5-17"><a href="creating-table-1.html#cb5-17" tabindex="-1"></a>            <span class="at">CDAI_YN1 =</span> <span class="st">&quot;Was CDAI measured?&quot;</span>,</span>
+<span id="cb5-18"><a href="creating-table-1.html#cb5-18" tabindex="-1"></a>            <span class="at">DAS_28 =</span> <span class="st">&quot;DAS Score&quot;</span>, </span>
+<span id="cb5-19"><a href="creating-table-1.html#cb5-19" tabindex="-1"></a>            <span class="at">DAS28_YN1 =</span> <span class="st">&quot;Was DAS measured?&quot;</span>,</span>
+<span id="cb5-20"><a href="creating-table-1.html#cb5-20" tabindex="-1"></a>            <span class="at">Steroids_GT_5_1 =</span> <span class="st">&quot;Taking 5mg Steroids Daily&quot;</span>, </span>
+<span id="cb5-21"><a href="creating-table-1.html#cb5-21" tabindex="-1"></a>            <span class="at">DMARDs1 =</span> <span class="st">&quot;Receiving DMARDs&quot;</span>, </span>
+<span id="cb5-22"><a href="creating-table-1.html#cb5-22" tabindex="-1"></a>            <span class="at">Biologics1 =</span> <span class="st">&quot;Receiving biologic agents&quot;</span>, </span>
+<span id="cb5-23"><a href="creating-table-1.html#cb5-23" tabindex="-1"></a>            <span class="at">sDMARDS1 =</span> <span class="st">&quot;Receiving synthetic DMARDs&quot;</span>),</span>
+<span id="cb5-24"><a href="creating-table-1.html#cb5-24" tabindex="-1"></a>    </span>
+<span id="cb5-25"><a href="creating-table-1.html#cb5-25" tabindex="-1"></a>   <span class="at">missing =</span> <span class="st">&quot;no&quot;</span>,   </span>
+<span id="cb5-26"><a href="creating-table-1.html#cb5-26" tabindex="-1"></a>   <span class="at">digits =</span> <span class="fu">all_continuous</span>() <span class="sc">~</span> <span class="dv">1</span></span>
+<span id="cb5-27"><a href="creating-table-1.html#cb5-27" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb5-28"><a href="creating-table-1.html#cb5-28" tabindex="-1"></a>  <span class="fu">add_n</span>() <span class="sc">%&gt;%</span> <span class="co"># add column with total number of non-missing observations</span></span>
+<span id="cb5-29"><a href="creating-table-1.html#cb5-29" tabindex="-1"></a>  <span class="fu">add_overall</span>() <span class="sc">%&gt;%</span> <span class="co"># add column with overall summary statistics</span></span>
+<span id="cb5-30"><a href="creating-table-1.html#cb5-30" tabindex="-1"></a>  <span class="fu">modify_header</span>(<span class="at">label =</span> <span class="st">&quot;&quot;</span>) <span class="sc">%&gt;%</span> <span class="co"># update the column header</span></span>
+<span id="cb5-31"><a href="creating-table-1.html#cb5-31" tabindex="-1"></a>  <span class="fu">modify_spanning_header</span>(<span class="fu">c</span>(<span class="st">&quot;stat_1&quot;</span>, <span class="st">&quot;stat_2&quot;</span>) <span class="sc">~</span> <span class="st">&quot;**Age Groups**&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-32"><a href="creating-table-1.html#cb5-32" tabindex="-1"></a>  <span class="fu">add_stat_label</span>() <span class="sc">%&gt;%</span> <span class="co"># add statistics labels to each row, rather than footnote</span></span>
+<span id="cb5-33"><a href="creating-table-1.html#cb5-33" tabindex="-1"></a>  <span class="fu">bold_labels</span>() </span>
+<span id="cb5-34"><a href="creating-table-1.html#cb5-34" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="creating-table-1.html#cb5-35" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="creating-table-1.html#cb5-36" tabindex="-1"></a>myTable1 </span></code></pre></div>
+<p>The output will display the count and percent for the 7 categorical variables and the median and Q1 and Q3 for the 3 continuous variables, by overall and by Age Group. It will also present the variable names and categories in a “pretty” way (as specified in the <code>labels =</code> argument and in Step 3).</p>
+<div class="redbox">
+<p><font size="4"><strong>R TIP</strong></font></p>
+<p>This structure of coding is part of the “tidyverse” family and is supposed to be more readable. Additionally, it uses a pipe operator, %&gt;%, between functions and can be read as “and then”. This operator allows you to string together multiple functions in sequence, rather than running multiple lines of code.</p>
+</div>
+<p><br></p>
+<div class="bluebox">
+<p><font size="4"><strong>Additional Resources</strong></font>
+For additional R resources on the <code>tbl_summary()</code> function, see:</p>
+<ul>
+<li><a href="https://www.danieldsjoberg.com/gtsummary/articles/tbl_summary.html"> gtsummary Tutorial: tbl_summary </a></li>
+<li><a href="https://www.epirhandbook.com/en/new_pages/tables_descriptive.html#tbl_gt"> R package reviews {gtsummary} gtsummary package chapter </a> (The Epidemiologist R Handbook)</li>
+<li><a href="https://www.emilyzabor.com/cleveland-r-gtsummary/#1"> Creating presentation-ready summary tables with {gtsummary} </a> (Emily Zabor, Cleveland Clinic)</li>
+</ul>
+</div>
+</div>
+<div id="step-5-export-table-1-to-word-doc" class="section level3 hasAnchor" number="1.2.5">
+<h3><span class="header-section-number">1.2.5</span> Step 5: Export Table 1 to Word Doc<a href="creating-table-1.html#step-5-export-table-1-to-word-doc" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Before you export, you should set your working directory so the file gets saved where you would like it to be saved.</p>
+<p><strong>Option #1</strong> (R Studio only):</p>
+<ul>
+<li><p>Go to <em>Session -&gt; Set Working Director -&gt; Choose Director…</em></p></li>
+<li><p>Browse your computer for the location where you want to save the file and click <em>Open</em>.</p></li>
+<li><p>In the R Studio Console, the code that was just run to set the new working directory will be displayed. You should copy-and-paste that into your R Script file for reproducibility purposes.</p></li>
+</ul>
+<p><strong>Option 2</strong>:</p>
+<p>If you know the exact file path for where you want to save the file, you can manually set the working directory using the <code>setwd()</code> function.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="creating-table-1.html#cb6-1" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">&quot;/path/to/my/directory&quot;</span>) <span class="do">## example fake code for Mac users</span></span>
+<span id="cb6-2"><a href="creating-table-1.html#cb6-2" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="creating-table-1.html#cb6-3" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">&quot;c:/Documents/my/working/directory&quot;</span>) <span class="do">## example fake code for Windows users </span></span></code></pre></div>
+<div class="bluebox">
+<p><font size="4"><strong>Additional Resources</strong></font>
+For additional R resources on the setting working directories, see:</p>
+<ul>
+<li><a href="http://www.sthda.com/english/wiki/running-rstudio-and-setting-up-your-working-directory-easy-r-programming"> Running RStudio and Setting Up Your Working Directory - Easy R Programming </a> (STHDA)</li>
+<li><a href="https://r-coder.com/working-directory-r/"> Working directory in R </a> (R Coder)</li>
+</ul>
+</div>
+<p><br></p>
+<ul>
+<li>To export Table 1 into a Word doc, use the <code>as_flex_table()</code> function from the <code>{gtsummary}</code> package on the object that contains Table 1 (e.g., <code>myTable1</code>), followed by the pipe operator (<code>%&gt;%</code>), and then the <code>save_as_docx()</code> function from the <code>{flextable}</code> package, specifying the name of the new file that will contain the exported Table 1:</li>
+</ul>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="creating-table-1.html#cb7-1" tabindex="-1"></a><span class="fu">as_flex_table</span>(myTable1) <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a href="creating-table-1.html#cb7-2" tabindex="-1"></a>  <span class="fu">save_as_docx</span>(<span class="at">path =</span> <span class="st">&quot;myTable1.docx&quot;</span>)</span></code></pre></div>
+<p>Once the table is in the Word Document, you can copy-and-paste the entire table to another document and do some editing of the labels (if need be).</p>
+<p>Note: If you open up the “myTable1.docx” file from your computer, your table may look to be cut off (because it’s wider than the Portrait orientation). To view the entire table, change the Page Set-up from Portrait to Landscape orientation.</p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="multiple-linear-regression-part-1.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Software Lesson 4 Multiple Linear Regression, Part 3 | 6451 Software Lessons - R</title>
+  <meta name="description" content="R software lessons for U of M’s PUBH 6451 class." />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Software Lesson 4 Multiple Linear Regression, Part 3 | 6451 Software Lessons - R" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="R software lessons for U of M’s PUBH 6451 class." />
+  <meta name="github-repo" content="hannah-graff-umn/6451BookdownR" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Software Lesson 4 Multiple Linear Regression, Part 3 | 6451 Software Lessons - R" />
+  
+  <meta name="twitter:description" content="R software lessons for U of M’s PUBH 6451 class." />
+  
+
+
+
+<meta name="date" content="2026-04-19" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="multiple-linear-regression-part-2.html"/>
+<link rel="next" href="multiple-linear-regression-part-4.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Pubh 6451 Software Lessons - R</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction</a></li>
+<li class="chapter" data-level="1" data-path="creating-table-1.html"><a href="creating-table-1.html"><i class="fa fa-check"></i><b>1</b> Creating Table 1</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="creating-table-1.html"><a href="creating-table-1.html#dataset"><i class="fa fa-check"></i><b>1.1</b> Dataset</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="creating-table-1.html"><a href="creating-table-1.html#importing-data"><i class="fa fa-check"></i><b>1.1.1</b> Importing data</a></li>
+<li class="chapter" data-level="1.1.2" data-path="creating-table-1.html"><a href="creating-table-1.html#examine-the-dataset"><i class="fa fa-check"></i><b>1.1.2</b> Examine the dataset</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="creating-table-1.html"><a href="creating-table-1.html#creating-table-1-1"><i class="fa fa-check"></i><b>1.2</b> Creating Table 1</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="creating-table-1.html"><a href="creating-table-1.html#step-1-identify-the-relevant-variables-to-include-in-table-1"><i class="fa fa-check"></i><b>1.2.1</b> Step 1: Identify the relevant variables to include in Table 1</a></li>
+<li class="chapter" data-level="1.2.2" data-path="creating-table-1.html"><a href="creating-table-1.html#step-2-determine-which-variables-are-continuous-and-which-are-categorical"><i class="fa fa-check"></i><b>1.2.2</b> Step 2: Determine which variables are continuous and which are categorical</a></li>
+<li class="chapter" data-level="1.2.3" data-path="creating-table-1.html"><a href="creating-table-1.html#step-3-format-the-values-of-the-categorical-variables-optional"><i class="fa fa-check"></i><b>1.2.3</b> Step 3: Format the values of the categorical variables (optional)</a></li>
+<li class="chapter" data-level="1.2.4" data-path="creating-table-1.html"><a href="creating-table-1.html#step-4-create-table-1"><i class="fa fa-check"></i><b>1.2.4</b> Step 4: Create Table 1</a></li>
+<li class="chapter" data-level="1.2.5" data-path="creating-table-1.html"><a href="creating-table-1.html#step-5-export-table-1-to-word-doc"><i class="fa fa-check"></i><b>1.2.5</b> Step 5: Export Table 1 to Word Doc</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html"><i class="fa fa-check"></i><b>2</b> Multiple Linear Regression, Part 1</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html#dataset-1"><i class="fa fa-check"></i><b>2.1</b> Dataset</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html#multiple-linear-regression"><i class="fa fa-check"></i><b>2.1.1</b> Multiple linear regression</a></li>
+<li class="chapter" data-level="2.1.2" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html#fit-multiple-linear-regression-model"><i class="fa fa-check"></i><b>2.1.2</b> Fit multiple linear regression model</a></li>
+<li class="chapter" data-level="2.1.3" data-path="multiple-linear-regression-part-1.html"><a href="multiple-linear-regression-part-1.html#set-the-reference-group-for-a-categorical-predictor"><i class="fa fa-check"></i><b>2.1.3</b> Set the reference group for a categorical predictor</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="multiple-linear-regression-part-2.html"><a href="multiple-linear-regression-part-2.html"><i class="fa fa-check"></i><b>3</b> Multiple Linear Regression, Part 2</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="multiple-linear-regression-part-2.html"><a href="multiple-linear-regression-part-2.html#dataset-2"><i class="fa fa-check"></i><b>3.1</b> Dataset</a></li>
+<li class="chapter" data-level="3.2" data-path="multiple-linear-regression-part-2.html"><a href="multiple-linear-regression-part-2.html#multicategorical-predictors"><i class="fa fa-check"></i><b>3.2</b> Multicategorical Predictors</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="multiple-linear-regression-part-2.html"><a href="multiple-linear-regression-part-2.html#conduct-overall-test-for-multicategorical-predictors"><i class="fa fa-check"></i><b>3.2.1</b> Conduct overall test for multicategorical predictors</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html"><i class="fa fa-check"></i><b>4</b> Multiple Linear Regression, Part 3</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#dataset-3"><i class="fa fa-check"></i><b>4.1</b> Dataset</a></li>
+<li class="chapter" data-level="4.2" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#model-diagnostics"><i class="fa fa-check"></i><b>4.2</b> Model Diagnostics</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#calculate-measures-of-model-fit"><i class="fa fa-check"></i><b>4.2.1</b> Calculate measures of model fit</a></li>
+<li class="chapter" data-level="4.2.2" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#check-for-outliers"><i class="fa fa-check"></i><b>4.2.2</b> Check for outliers</a></li>
+<li class="chapter" data-level="4.2.3" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#check-for-influential-observations"><i class="fa fa-check"></i><b>4.2.3</b> Check for influential observations</a></li>
+<li class="chapter" data-level="4.2.4" data-path="multiple-linear-regression-part-3.html"><a href="multiple-linear-regression-part-3.html#collinearity-and-multicollinearity"><i class="fa fa-check"></i><b>4.2.4</b> Collinearity and multicollinearity</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html"><i class="fa fa-check"></i><b>5</b> Multiple Linear Regression, Part 4</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#dataset-4"><i class="fa fa-check"></i><b>5.1</b> Dataset</a></li>
+<li class="chapter" data-level="5.2" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#interactions"><i class="fa fa-check"></i><b>5.2</b> Interactions</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#interaction-between-one-binary-and-one-continuous-predictor"><i class="fa fa-check"></i><b>5.2.1</b> Interaction between one binary and one continuous predictor</a></li>
+<li class="chapter" data-level="5.2.2" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#collapse-categories-in-a-categorical-variable"><i class="fa fa-check"></i><b>5.2.2</b> Collapse categories in a categorical variable</a></li>
+<li class="chapter" data-level="5.2.3" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#create-interaction-plot"><i class="fa fa-check"></i><b>5.2.3</b> Create interaction plot</a></li>
+<li class="chapter" data-level="5.2.4" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#fit-a-model-with-interaction-term"><i class="fa fa-check"></i><b>5.2.4</b> Fit a model with interaction term</a></li>
+<li class="chapter" data-level="5.2.5" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#interaction-between-two-binary-predictors"><i class="fa fa-check"></i><b>5.2.5</b> Interaction between two binary predictors</a></li>
+<li class="chapter" data-level="5.2.6" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#create-interaction-plot-1"><i class="fa fa-check"></i><b>5.2.6</b> Create interaction plot</a></li>
+<li class="chapter" data-level="5.2.7" data-path="multiple-linear-regression-part-4.html"><a href="multiple-linear-regression-part-4.html#fit-a-model-with-interaction-term-1"><i class="fa fa-check"></i><b>5.2.7</b> Fit a model with interaction term</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="logistic-regression.html"><a href="logistic-regression.html"><i class="fa fa-check"></i><b>6</b> Logistic Regression</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="logistic-regression.html"><a href="logistic-regression.html#dataset-5"><i class="fa fa-check"></i><b>6.1</b> Dataset</a></li>
+<li class="chapter" data-level="6.2" data-path="logistic-regression.html"><a href="logistic-regression.html#logistic-regression-1"><i class="fa fa-check"></i><b>6.2</b> Logistic Regression</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="logistic-regression.html"><a href="logistic-regression.html#fit-logistic-regression-model"><i class="fa fa-check"></i><b>6.2.1</b> Fit logistic regression model</a></li>
+<li class="chapter" data-level="6.2.2" data-path="logistic-regression.html"><a href="logistic-regression.html#evaluate-model-diagnostics"><i class="fa fa-check"></i><b>6.2.2</b> Evaluate model diagnostics</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="survival-analysis.html"><a href="survival-analysis.html"><i class="fa fa-check"></i><b>7</b> Survival Analysis</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="survival-analysis.html"><a href="survival-analysis.html#dataset-6"><i class="fa fa-check"></i><b>7.1</b> Dataset</a></li>
+<li class="chapter" data-level="7.2" data-path="survival-analysis.html"><a href="survival-analysis.html#survival-analysis-1"><i class="fa fa-check"></i><b>7.2</b> Survival Analysis</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="survival-analysis.html"><a href="survival-analysis.html#create-kaplan-meier-survival-curve"><i class="fa fa-check"></i><b>7.2.1</b> Create Kaplan-Meier survival curve</a></li>
+<li class="chapter" data-level="7.2.2" data-path="survival-analysis.html"><a href="survival-analysis.html#compute-quantile-e.g.-median-survival-times"><i class="fa fa-check"></i><b>7.2.2</b> Compute quantile (e.g., median) survival time(s)</a></li>
+<li class="chapter" data-level="7.2.3" data-path="survival-analysis.html"><a href="survival-analysis.html#compute-survival-at-specific-time-points"><i class="fa fa-check"></i><b>7.2.3</b> Compute survival at specific time points</a></li>
+<li class="chapter" data-level="7.2.4" data-path="survival-analysis.html"><a href="survival-analysis.html#conduct-hypothesis-test-for-comparing-two-groups-on-time-to-event-outcome"><i class="fa fa-check"></i><b>7.2.4</b> Conduct hypothesis test for comparing two groups on time-to-event outcome</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html"><i class="fa fa-check"></i><b>8</b> Proportional Hazards Regression</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#dataset-7"><i class="fa fa-check"></i><b>8.1</b> Dataset</a></li>
+<li class="chapter" data-level="8.2" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#exploratory-data-analysis"><i class="fa fa-check"></i><b>8.2</b> Exploratory Data Analysis</a></li>
+<li class="chapter" data-level="8.3" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#model-fitting"><i class="fa fa-check"></i><b>8.3</b> Model Fitting</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#model-1-cox-proportional-hazards-regression-with-a-categorical-predictor"><i class="fa fa-check"></i><b>8.3.1</b> Model 1: Cox proportional hazards regression with a categorical predictor</a></li>
+<li class="chapter" data-level="8.3.2" data-path="proportional-hazards-regression.html"><a href="proportional-hazards-regression.html#model-2-multiple-cox-proportional-hazards-regression"><i class="fa fa-check"></i><b>8.3.2</b> Model 2: Multiple Cox proportional hazards regression</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="project-1.html"><a href="project-1.html"><i class="fa fa-check"></i><b>9</b> Project 1</a></li>
+<li class="chapter" data-level="10" data-path="poisson-regression.html"><a href="poisson-regression.html"><i class="fa fa-check"></i><b>10</b> Poisson Regression</a>
+<ul>
+<li class="chapter" data-level="10.1" data-path="poisson-regression.html"><a href="poisson-regression.html#datasets"><i class="fa fa-check"></i><b>10.1</b> Datasets</a>
+<ul>
+<li class="chapter" data-level="10.1.1" data-path="poisson-regression.html"><a href="poisson-regression.html#dataset-1-lung-health-study"><i class="fa fa-check"></i><b>10.1.1</b> Dataset #1: Lung Health Study</a></li>
+<li class="chapter" data-level="10.1.2" data-path="poisson-regression.html"><a href="poisson-regression.html#dataset-2-canadian-smoking-and-death-study"><i class="fa fa-check"></i><b>10.1.2</b> Dataset #2: Canadian Smoking and Death Study</a></li>
+</ul></li>
+<li class="chapter" data-level="10.2" data-path="poisson-regression.html"><a href="poisson-regression.html#data-cleaning"><i class="fa fa-check"></i><b>10.2</b> Data cleaning</a>
+<ul>
+<li class="chapter" data-level="10.2.1" data-path="poisson-regression.html"><a href="poisson-regression.html#creating-the-cigsyr3-variable-in-lhs-dataset"><i class="fa fa-check"></i><b>10.2.1</b> Creating the <code>cigsYr3</code> variable in lhs dataset</a></li>
+</ul></li>
+<li class="chapter" data-level="10.3" data-path="poisson-regression.html"><a href="poisson-regression.html#model-fitting-1"><i class="fa fa-check"></i><b>10.3</b> Model Fitting</a>
+<ul>
+<li class="chapter" data-level="10.3.1" data-path="poisson-regression.html"><a href="poisson-regression.html#model-1-count-data-with-a-fixed-denominator"><i class="fa fa-check"></i><b>10.3.1</b> Model 1: Count data with a fixed denominator</a></li>
+</ul></li>
+<li class="chapter" data-level="10.4" data-path="poisson-regression.html"><a href="poisson-regression.html#model-evaluation"><i class="fa fa-check"></i><b>10.4</b> Model Evaluation</a>
+<ul>
+<li class="chapter" data-level="10.4.1" data-path="poisson-regression.html"><a href="poisson-regression.html#models-for-overdispersed-data"><i class="fa fa-check"></i><b>10.4.1</b> Models for overdispersed data</a></li>
+<li class="chapter" data-level="10.4.2" data-path="poisson-regression.html"><a href="poisson-regression.html#model-2-binary-data-with-a-variable-denominator-offset-term"><i class="fa fa-check"></i><b>10.4.2</b> Model 2: Binary data with a variable denominator (offset term)</a></li>
+<li class="chapter" data-level="10.4.3" data-path="poisson-regression.html"><a href="poisson-regression.html#model-3-binary-data-with-a-variable-denominator-and-a-covariate"><i class="fa fa-check"></i><b>10.4.3</b> Model 3: Binary data with a variable denominator and a covariate</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="11" data-path="other-regression.html"><a href="other-regression.html"><i class="fa fa-check"></i><b>11</b> Other Regression</a>
+<ul>
+<li class="chapter" data-level="11.1" data-path="other-regression.html"><a href="other-regression.html#dataset-8"><i class="fa fa-check"></i><b>11.1</b> Dataset</a></li>
+<li class="chapter" data-level="11.2" data-path="other-regression.html"><a href="other-regression.html#log-binomial-ordinal-regression"><i class="fa fa-check"></i><b>11.2</b> Log-Binomial &amp; Ordinal Regression</a>
+<ul>
+<li class="chapter" data-level="11.2.1" data-path="other-regression.html"><a href="other-regression.html#log-binomial-regression"><i class="fa fa-check"></i><b>11.2.1</b> Log-Binomial Regression</a></li>
+<li class="chapter" data-level="11.2.2" data-path="other-regression.html"><a href="other-regression.html#data-cleaning-1"><i class="fa fa-check"></i><b>11.2.2</b> Data cleaning</a></li>
+<li class="chapter" data-level="11.2.3" data-path="other-regression.html"><a href="other-regression.html#log-binomial-regression-model"><i class="fa fa-check"></i><b>11.2.3</b> Log-Binomial Regression Model</a></li>
+<li class="chapter" data-level="11.2.4" data-path="other-regression.html"><a href="other-regression.html#estimate-effect-of-predictors-1"><i class="fa fa-check"></i><b>11.2.4</b> Estimate effect of predictors</a></li>
+<li class="chapter" data-level="11.2.5" data-path="other-regression.html"><a href="other-regression.html#relative-risk"><i class="fa fa-check"></i><b>11.2.5</b> Relative Risk</a></li>
+<li class="chapter" data-level="11.2.6" data-path="other-regression.html"><a href="other-regression.html#predicted-risk"><i class="fa fa-check"></i><b>11.2.6</b> Predicted Risk</a></li>
+</ul></li>
+<li class="chapter" data-level="11.3" data-path="other-regression.html"><a href="other-regression.html#ordinal-regression"><i class="fa fa-check"></i><b>11.3</b> Ordinal Regression</a>
+<ul>
+<li class="chapter" data-level="11.3.1" data-path="other-regression.html"><a href="other-regression.html#data-cleaning-2"><i class="fa fa-check"></i><b>11.3.1</b> Data cleaning</a></li>
+<li class="chapter" data-level="11.3.2" data-path="other-regression.html"><a href="other-regression.html#ordinal-regression-model"><i class="fa fa-check"></i><b>11.3.2</b> Ordinal Regression Model</a></li>
+<li class="chapter" data-level="11.3.3" data-path="other-regression.html"><a href="other-regression.html#estimate-effect-of-predictors-2"><i class="fa fa-check"></i><b>11.3.3</b> Estimate effect of predictors</a></li>
+<li class="chapter" data-level="11.3.4" data-path="other-regression.html"><a href="other-regression.html#common-odds-ratio"><i class="fa fa-check"></i><b>11.3.4</b> Common Odds Ratio</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="12" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html"><i class="fa fa-check"></i><b>12</b> Sample Size and Power</a>
+<ul>
+<li class="chapter" data-level="12.1" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#introduction-1"><i class="fa fa-check"></i><b>12.1</b> Introduction</a></li>
+<li class="chapter" data-level="12.2" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#methods"><i class="fa fa-check"></i><b>12.2</b> Methods</a></li>
+<li class="chapter" data-level="12.3" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#differences-in-group-means"><i class="fa fa-check"></i><b>12.3</b> Differences in Group Means</a>
+<ul>
+<li class="chapter" data-level="12.3.1" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#estimating-sample-sizes"><i class="fa fa-check"></i><b>12.3.1</b> Estimating sample sizes</a></li>
+<li class="chapter" data-level="12.3.2" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-a-power-curve-for-one-mcid"><i class="fa fa-check"></i><b>12.3.2</b> Creating a power curve for one MCID</a></li>
+<li class="chapter" data-level="12.3.3" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-a-power-table-for-one-mcid"><i class="fa fa-check"></i><b>12.3.3</b> Creating a power table for one MCID</a></li>
+<li class="chapter" data-level="12.3.4" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-power-curves-to-compare-two-different-mcids"><i class="fa fa-check"></i><b>12.3.4</b> Creating power curves to compare two different MCIDs</a></li>
+</ul></li>
+<li class="chapter" data-level="12.4" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#differences-in-group-proportions"><i class="fa fa-check"></i><b>12.4</b> Differences in Group Proportions</a>
+<ul>
+<li class="chapter" data-level="12.4.1" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-a-power-curve-for-one-mcid-1"><i class="fa fa-check"></i><b>12.4.1</b> Creating a power curve for one MCID</a></li>
+<li class="chapter" data-level="12.4.2" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-a-power-table-for-one-mcid-1"><i class="fa fa-check"></i><b>12.4.2</b> Creating a power table for one MCID</a></li>
+<li class="chapter" data-level="12.4.3" data-path="sample-size-and-power.html"><a href="sample-size-and-power.html#creating-power-curves-and-tables-to-compare-two-different-mcids"><i class="fa fa-check"></i><b>12.4.3</b> Creating power curves and tables to compare two different MCIDs</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">6451 Software Lessons - R</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="multiple-linear-regression-part-3" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Software Lesson 4</span> Multiple Linear Regression, Part 3<a href="multiple-linear-regression-part-3.html#multiple-linear-regression-part-3" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div class="graybox">
+<p><font size="4"><strong>Goals</strong></font></p>
+<p>The goal of this software lesson is to learn how to</p>
+<ul>
+<li>obtain model diagnostics to check assumptions and evaluate the model fit.</li>
+</ul>
+</div>
+<p><br></p>
+<div class="greenbox">
+<p><font size="4"><strong>Required Packages</strong></font></p>
+<p>You will need to install and load the following packages in R for this software lesson:</p>
+<ul>
+<li><code>jtools</code></li>
+<li><code>car</code></li>
+</ul>
+</div>
+<div id="dataset-3" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Dataset<a href="multiple-linear-regression-part-3.html#dataset-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Let’s use the Rheumatoid Arthritis dataset again.</p>
+<p>Recall that the dataset, data dictionary, and dataset introduction can be found on Canvas, titled <em>RheumArth.csv</em>, <em>RheumArth Data Dictionary.pdf</em>, and <em>RheumArth Data Introduction.pdf</em>, respectively.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="multiple-linear-regression-part-3.html#cb15-1" tabindex="-1"></a>rheum_arth <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">file =</span> <span class="fu">file.choose</span>(), <span class="at">header =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+</div>
+<div id="model-diagnostics" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Model Diagnostics<a href="multiple-linear-regression-part-3.html#model-diagnostics" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In this software lesson, you are going to obtain model diagnostics for an example used in a previous software lesson.</p>
+<p>That is, in the Rheumatoid Arthritis study, you examined the relationship between the a disease activity measurement, <code>CDAI</code> (Clinical Disease Activity Indicator) value, and age groups (<code>AgeGp</code>), after adjusting for <code>Sex</code> and years since diagnosis (<code>Yrs_From_Dx</code>). The code for fitting this model is presented again (for reference).</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="multiple-linear-regression-part-3.html#cb16-1" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(CDAI <span class="sc">~</span> <span class="fu">factor</span>(AgeGp) <span class="sc">+</span> Sex <span class="sc">+</span> Yrs_From_Dx, <span class="at">data =</span> rheum_arth)</span></code></pre></div>
+<p>Recall that you learned how to check model assumptions using plots in the previous course (PubH 6450: Biostatistics 1, see Week 14: Software Lessons). There is an additional plot, a histogram, that can be used to assess the normality of the residuals.</p>
+<ul>
+<li>To create a histogram of the residuals, use the <code>hist()</code> function on the saved <code>lm</code> object (<code>model1</code>) and the residuals information that is contained in that object (<code>$residuals</code>):</li>
+</ul>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="multiple-linear-regression-part-3.html#cb17-1" tabindex="-1"></a><span class="fu">hist</span>(model1<span class="sc">$</span>residuals)</span></code></pre></div>
+<div class="redbox">
+<p><font size="4"><strong>R TIP</strong></font></p>
+<p>Objects in R can contain many things, such as variables, lists, or data frames. Some you can view directly when you examine the object and some are hidden within the object. You can examine what contents are contained in the object by typing <code>names(object.name)</code>.</p>
+</div>
+<p>Now you are going to obtain additional model diagnostics to evaluate the model fit.</p>
+<div id="calculate-measures-of-model-fit" class="section level3 hasAnchor" number="4.2.1">
+<h3><span class="header-section-number">4.2.1</span> Calculate measures of model fit<a href="multiple-linear-regression-part-3.html#calculate-measures-of-model-fit" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>To measure model fit, we can use adjusted R^2 or PRESS.</p>
+<p><strong>Adjusted <span class="math inline">\(R^2\)</span></strong></p>
+<p>Adjusted <span class="math inline">\(R^2\)</span> provides information about model fit, with the higher the value, the more the model is able to explain the variability in the outcome (generally speaking).</p>
+<p>Recall that you can obtain the adjusted <span class="math inline">\(R^2\)</span> value for the model using the <code>summ()</code> function from the <code>{jtools}</code> package.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="multiple-linear-regression-part-3.html#cb18-1" tabindex="-1"></a><span class="fu">summ</span>(model1, <span class="at">confint=</span> <span class="cn">TRUE</span>, <span class="at">ci.width =</span> <span class="fl">0.95</span>, <span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div>
+<p><strong>PRESS</strong></p>
+<p>The PRESS (Predicted REsidual Sum-of-Square) statistic tests to see how well the model will predict on future data. The smaller the PRESS value, the better the fit.</p>
+<ul>
+<li>To calculate the PRESS statistic,
+<ul>
+<li>first, create the <code>PRESS()</code> function by running the <code>PRESS &lt;- function(model){...}</code> code (Note: There are not many built-in PRESS functions in R, and so you are doing it “by-hand” rather than use a built-in function).</li>
+<li>Then, use the <code>PRESS()</code> function on the model:</li>
+</ul></li>
+</ul>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="multiple-linear-regression-part-3.html#cb19-1" tabindex="-1"></a><span class="do">## Creating the PRESS function</span></span>
+<span id="cb19-2"><a href="multiple-linear-regression-part-3.html#cb19-2" tabindex="-1"></a>PRESS <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
+<span id="cb19-3"><a href="multiple-linear-regression-part-3.html#cb19-3" tabindex="-1"></a>    i <span class="ot">&lt;-</span> <span class="fu">residuals</span>(model)<span class="sc">/</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">lm.influence</span>(model)<span class="sc">$</span>hat)</span>
+<span id="cb19-4"><a href="multiple-linear-regression-part-3.html#cb19-4" tabindex="-1"></a>    <span class="fu">sum</span>(i<span class="sc">*</span>i)</span>
+<span id="cb19-5"><a href="multiple-linear-regression-part-3.html#cb19-5" tabindex="-1"></a>}</span>
+<span id="cb19-6"><a href="multiple-linear-regression-part-3.html#cb19-6" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="multiple-linear-regression-part-3.html#cb19-7" tabindex="-1"></a><span class="do">## Using the PRESS() function on the model</span></span>
+<span id="cb19-8"><a href="multiple-linear-regression-part-3.html#cb19-8" tabindex="-1"></a><span class="fu">PRESS</span>(model1)</span></code></pre></div>
+<p>The output is the value of the PRESS statistic for the model. (Note: This value by itself isn’t really meaningful. This statistic is best used when you are comparing models to see which model fits the data better.)</p>
+</div>
+<div id="check-for-outliers" class="section level3 hasAnchor" number="4.2.2">
+<h3><span class="header-section-number">4.2.2</span> Check for outliers<a href="multiple-linear-regression-part-3.html#check-for-outliers" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>To check for outliers, you can use various kinds of residual plots. Previously, you created a residual plot for evaluating model assumptions, but you can also examine standardized residual and studentized residual (i.e., “deleted residuals”) plots to determine observations that seem <em>much</em> different than other observations.</p>
+<p><strong>Standardized residual plot</strong></p>
+<p>Standardized residuals are residuals that have been standardized by dividing by the estimated standard deviation of each residual, which takes into account the leverage/influence of an observation. An observation is worth investigating if the standardized residual value is larger than 3 (meaning it is more than 3 standard deviations away from the model-fitted value).</p>
+<ul>
+<li>To create a standardized residual plot, use the <code>plot()</code> function on the saved <code>lm</code> object (<code>model1</code>), specifying the third plot (<code>which = 3</code>, for the standardized residual plot) and how many points you want to identify by observation number starting with most extreme (<code>id.n =</code>), then use the <code>abline()</code> function to add a horizontal line at <span class="math inline">\(+\sqrt{3}\)</span> (<code>h = sqrt(3)</code>) for a visual indicator on observations worth investigating:</li>
+</ul>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="multiple-linear-regression-part-3.html#cb20-1" tabindex="-1"></a><span class="do">## Plotting the standardized residuals</span></span>
+<span id="cb20-2"><a href="multiple-linear-regression-part-3.html#cb20-2" tabindex="-1"></a><span class="fu">plot</span>(model1, <span class="at">which =</span> <span class="dv">3</span>, <span class="at">id.n =</span> <span class="dv">10</span>)</span>
+<span id="cb20-3"><a href="multiple-linear-regression-part-3.html#cb20-3" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="multiple-linear-regression-part-3.html#cb20-4" tabindex="-1"></a><span class="do">## Adding the threshold line</span></span>
+<span id="cb20-5"><a href="multiple-linear-regression-part-3.html#cb20-5" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fu">sqrt</span>(<span class="dv">3</span>), <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div>
+<div class="redbox">
+<p><font size="4"><strong>R TIP</strong></font></p>
+<p>The <code>lty=</code> argument stands for “line type”. See <a href="https://tinyurl.com/RLineType">this resource</a> for the different line types available in R.</p>
+</div>
+<p>Note: A line is added at <span class="math inline">\(\sqrt{3}\)</span> because R plots the square root of the absolute value of the standardized residuals.</p>
+<p>You can use this plot to investigate those observations that seem <em>much</em> different than the other observations, based on the model. For example, you can see observation numbers 254 and 255 next to the points that have “extreme” standardized residual values.</p>
+<p><strong>Studentized residual plot</strong></p>
+<p>Studentized residuals are similar to standardized ones, except its calculated from a model that does not include the observation in question. An observation is worth investigating if the studentized residual value is larger than <span class="math inline">\(+/- 2\)</span>.</p>
+<ul>
+<li>To create a studentized residual plot, use the <code>plot()</code> function, specifying the <code>rstudent</code>() function on the saved <code>lm</code> object (<code>model1</code>) and labeling the y-axis and title, then use the <code>abline()</code> function, twice, to add horizontal lines at <span class="math inline">\(-2\)</span> and <span class="math inline">\(+2\)</span> (<code>h = -2</code>, <code>h = 2</code>) for a visual indicator on observations worth investigating:</li>
+</ul>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="multiple-linear-regression-part-3.html#cb21-1" tabindex="-1"></a><span class="do">## Plotting the studentized residuals</span></span>
+<span id="cb21-2"><a href="multiple-linear-regression-part-3.html#cb21-2" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">rstudent</span>(model1),<span class="at">ylab=</span><span class="st">&quot;Studentized Residuals&quot;</span>,<span class="at">main=</span><span class="st">&quot;Studentized Residuals&quot;</span>)</span>
+<span id="cb21-3"><a href="multiple-linear-regression-part-3.html#cb21-3" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="multiple-linear-regression-part-3.html#cb21-4" tabindex="-1"></a><span class="do">## Adding the threshold lines</span></span>
+<span id="cb21-5"><a href="multiple-linear-regression-part-3.html#cb21-5" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span><span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb21-6"><a href="multiple-linear-regression-part-3.html#cb21-6" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p>Similar to the standardized residual plot, you can use this plot to investigate those observations that seem <em>much</em> different than the other observations, based on the model. For example, you can see that there are several observations beyond +2.</p>
+<ul>
+<li>(optional) To obtain observation numbers for those “extreme” observations,
+<ul>
+<li>first, save and use the <code>which()</code> function on the absolute value (<code>abs()</code>) of the studentized residuals of the model (<code>rstudent(model1)</code>), specifying that you only want information for values greater than 2 (and piping to some other functions to be able to use the observation numbers in the next step).</li>
+<li>Then, use the dataset name and then brackets, <code>[&lt;row&gt;, &lt;column&gt;]</code>, specifying the observation numbers in the “row” part, before the comma:</li>
+</ul></li>
+</ul>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="multiple-linear-regression-part-3.html#cb22-1" tabindex="-1"></a>extreme.obs <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">abs</span>(<span class="fu">rstudent</span>(model1)) <span class="sc">&gt;</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="multiple-linear-regression-part-3.html#cb22-2" tabindex="-1"></a>  <span class="fu">names</span>() <span class="sc">|&gt;</span> <span class="co">#observation number in original dataset</span></span>
+<span id="cb22-3"><a href="multiple-linear-regression-part-3.html#cb22-3" tabindex="-1"></a>  <span class="fu">as.numeric</span>() <span class="co">#converts to a number</span></span>
+<span id="cb22-4"><a href="multiple-linear-regression-part-3.html#cb22-4" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="multiple-linear-regression-part-3.html#cb22-5" tabindex="-1"></a><span class="do">## Investigating observations with &quot;extreme&quot; values</span></span>
+<span id="cb22-6"><a href="multiple-linear-regression-part-3.html#cb22-6" tabindex="-1"></a>rheum_arth[extreme.obs, ]</span></code></pre></div>
+<div class="redbox">
+<p><font size="4"><strong>R TIP</strong></font></p>
+<p>You could carry out a similar task for investigating the standardized residuals, but using the <code>rstandard()</code> function.</p>
+</div>
+<p>The output displays the observations that were flagged as potential outliers, according to the studentized residual values.</p>
+</div>
+<div id="check-for-influential-observations" class="section level3 hasAnchor" number="4.2.3">
+<h3><span class="header-section-number">4.2.3</span> Check for influential observations<a href="multiple-linear-regression-part-3.html#check-for-influential-observations" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The statistics to detect highly influential points are Cook’s distance, DFFITs, and DFBETAs.</p>
+<p><strong>Cook’s distance</strong></p>
+<p>Cook’s distance (D) measures how much the model changes when an observation is removed from the model. An observation is worth investigating if the Cook’s D value is larger than 1.</p>
+<ul>
+<li>To create a plot of Cook’s D values verses observation number, use the <code>plot()</code> function on the saved <code>lm</code> object (<code>model1</code>), specifying the third plot (<code>which = 4</code>, for the Cook’s distance plot), then use the <code>abline()</code> function to add a horizontal line at <span class="math inline">\(1\)</span> (<code>h = 1</code>) for a visual indicator on observations worth investigating:</li>
+</ul>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="multiple-linear-regression-part-3.html#cb23-1" tabindex="-1"></a><span class="do">## Plotting the Cook&#39;s D</span></span>
+<span id="cb23-2"><a href="multiple-linear-regression-part-3.html#cb23-2" tabindex="-1"></a><span class="fu">plot</span>(model1, <span class="at">which=</span><span class="dv">4</span>)</span>
+<span id="cb23-3"><a href="multiple-linear-regression-part-3.html#cb23-3" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="multiple-linear-regression-part-3.html#cb23-4" tabindex="-1"></a><span class="do">## Adding the threshold line</span></span>
+<span id="cb23-5"><a href="multiple-linear-regression-part-3.html#cb23-5" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p>Similar to the other plots in this software lesson, you can use this plot to investigate those observations that have “large” influential values, based on the model. For example, you can see that there are no observations in this dataset that have “large” Cook’s D values.</p>
+<p><strong>DFFITs</strong></p>
+<p>The DFFITs (DiFference of FITs) statistic measures how much the model changes when an observation is removed. An observation is worth investigating if the DFFITs value is larger than 1 for small datasets, or, larger than <span class="math inline">\(2\sqrt(\frac{p}{n})\)</span> for large datasets, where p = the number of predictors and n is the number of non-missing observations used in the model.</p>
+<ul>
+<li>To create a plot of DFFITs values verses observation number,
+<ul>
+<li>first, use the <code>plot()</code> function, specifying the <code>dffits()</code> function on the saved <code>lm</code> object (<code>model1</code>).</li>
+<li>Then calculate the threshold value for what constitutes as “extreme” (i.e., values greater than <span class="math inline">\(2\sqrt(\frac{p}{n})\)</span> where p = the number of predictors (in other words, the number of coefficients - 1), and use the <code>abline()</code> function, twice, to add horizontal lines at <span class="math inline">\(-2\sqrt(\frac{p}{n})\)</span> and <span class="math inline">\(+2\sqrt(\frac{p}{n})\)</span> (<code>h = -thresh.dff</code>, <code>h = thresh.dff</code>) for a visual indicator on observations worth investigating:</li>
+</ul></li>
+</ul>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="multiple-linear-regression-part-3.html#cb24-1" tabindex="-1"></a><span class="do">## Plotting the DFFITs</span></span>
+<span id="cb24-2"><a href="multiple-linear-regression-part-3.html#cb24-2" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">dffits</span>(model1), <span class="at">ylab =</span> <span class="st">&quot;DFFITs&quot;</span>)</span>
+<span id="cb24-3"><a href="multiple-linear-regression-part-3.html#cb24-3" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="multiple-linear-regression-part-3.html#cb24-4" tabindex="-1"></a><span class="do">## Calculating threshold for DFFITS</span></span>
+<span id="cb24-5"><a href="multiple-linear-regression-part-3.html#cb24-5" tabindex="-1"></a>thresh.dff <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">*</span><span class="fu">sqrt</span>((<span class="fu">length</span>(model1<span class="sc">$</span>coefficients)<span class="sc">-</span><span class="dv">1</span>) <span class="sc">/</span> <span class="fu">length</span>(model1<span class="sc">$</span>fitted.values))</span>
+<span id="cb24-6"><a href="multiple-linear-regression-part-3.html#cb24-6" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="multiple-linear-regression-part-3.html#cb24-7" tabindex="-1"></a><span class="do">## Adding the threshold lines</span></span>
+<span id="cb24-8"><a href="multiple-linear-regression-part-3.html#cb24-8" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> thresh.dff, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb24-9"><a href="multiple-linear-regression-part-3.html#cb24-9" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span>thresh.dff, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div>
+<p>Note: The number of regression coefficients in the R model also includes the intercept, which is why 1 is subtracted off of the <code>length(model$coefficients)</code>. Also, because there are missing values in the dataset, the sample size is found by how many fitted values (one for each non-missing observation) are calculated from the R model.</p>
+<p>Similar to the other plots in this software lesson, you can use this plot to investigate those observations that have “large” influential values, based on the model. For example, you can see that there are about a dozen observations in this dataset that have “large” DFFITs values.</p>
+<p><strong>DFBETAs</strong></p>
+<p>The DFBETAs (DiFference of BETAs) statistic measures how much a regression coefficient (betas, that is, intercept and predictor(s)) changes when an observation is removed. An observation is worth investigating if the DFBETAs value is larger than <span class="math inline">\(\frac{2}{\sqrt{n}}\)</span>.</p>
+<ul>
+<li>To create plots of DFBETAs values verses observation number,
+<ul>
+<li>first, save and calculate the DFBETAs values for the model, using the <code>dfbetas()</code> function on the saved <code>lm</code> object (<code>model1</code>).</li>
+<li>Then calculate the threshold value for what constitutes as “extreme” (i.e., values greater than <span class="math inline">\(\frac{2}{\sqrt{n}}\)</span>).</li>
+<li>Then figure out the names of the columns in the saved <code>DFBETAS</code> object (<code>colnames(DFBETAS)</code>).</li>
+<li>Use <code>par(mfrow = c(rows, columns)</code> function to modify the plot settings so more than one plot can be displayed at a time. (Note: Be sure to set the plot settings back to default after you are done creating multiple plots.)</li>
+<li>Finally, for every regression coefficient, use the <code>plot()</code> function on the saved <code>DFBETAS</code> object, specifying the regression coefficient name each time, and use the <code>abline()</code> function, twice, to add horizontal lines at <span class="math inline">\(-\frac{2}{\sqrt{n}}\)</span> and <span class="math inline">\(+\frac{2}{\sqrt{n}}\)</span> (<code>h = -thresh.dfb</code>, <code>h = thresh.dfb</code>) for a visual indicator on observations worth investigating:</li>
+</ul></li>
+</ul>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="multiple-linear-regression-part-3.html#cb25-1" tabindex="-1"></a><span class="do">## Computing the DFBETAs</span></span>
+<span id="cb25-2"><a href="multiple-linear-regression-part-3.html#cb25-2" tabindex="-1"></a>DFBETAS <span class="ot">&lt;-</span> <span class="fu">dfbetas</span>(model1)</span>
+<span id="cb25-3"><a href="multiple-linear-regression-part-3.html#cb25-3" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="multiple-linear-regression-part-3.html#cb25-4" tabindex="-1"></a><span class="do">## Calculating threshold for DFBETAs</span></span>
+<span id="cb25-5"><a href="multiple-linear-regression-part-3.html#cb25-5" tabindex="-1"></a>thresh.dfb <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(model1<span class="sc">$</span>fitted.values))</span>
+<span id="cb25-6"><a href="multiple-linear-regression-part-3.html#cb25-6" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="multiple-linear-regression-part-3.html#cb25-7" tabindex="-1"></a><span class="do">## Be sure to check the spelling of the predictors and enter them accordingly in each plot() call below</span></span>
+<span id="cb25-8"><a href="multiple-linear-regression-part-3.html#cb25-8" tabindex="-1"></a><span class="fu">colnames</span>(DFBETAS)</span>
+<span id="cb25-9"><a href="multiple-linear-regression-part-3.html#cb25-9" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="multiple-linear-regression-part-3.html#cb25-10" tabindex="-1"></a><span class="do">## Modifying the plot settings, to create 2 plots: 2 rows and 2 columns </span></span>
+<span id="cb25-11"><a href="multiple-linear-regression-part-3.html#cb25-11" tabindex="-1"></a><span class="do">## (if you have fewer coefficients, you can modify the rows and columns)</span></span>
+<span id="cb25-12"><a href="multiple-linear-regression-part-3.html#cb25-12" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb25-13"><a href="multiple-linear-regression-part-3.html#cb25-13" tabindex="-1"></a></span>
+<span id="cb25-14"><a href="multiple-linear-regression-part-3.html#cb25-14" tabindex="-1"></a><span class="do">## Plotting the data for the Intercept and adding threshold lines</span></span>
+<span id="cb25-15"><a href="multiple-linear-regression-part-3.html#cb25-15" tabindex="-1"></a><span class="fu">plot</span>(DFBETAS[, <span class="st">&quot;(Intercept)&quot;</span>], <span class="at">ylab=</span><span class="st">&quot;Intercept&quot;</span>)</span>
+<span id="cb25-16"><a href="multiple-linear-regression-part-3.html#cb25-16" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> thresh.dfb, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-17"><a href="multiple-linear-regression-part-3.html#cb25-17" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span>thresh.dfb, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-18"><a href="multiple-linear-regression-part-3.html#cb25-18" tabindex="-1"></a></span>
+<span id="cb25-19"><a href="multiple-linear-regression-part-3.html#cb25-19" tabindex="-1"></a><span class="do">## Plotting the data for the AgeGp and adding threshold lines</span></span>
+<span id="cb25-20"><a href="multiple-linear-regression-part-3.html#cb25-20" tabindex="-1"></a><span class="fu">plot</span>(DFBETAS[, <span class="st">&quot;factor(AgeGp)2&quot;</span>], <span class="at">ylab=</span><span class="st">&quot;AgeGp&quot;</span>)</span>
+<span id="cb25-21"><a href="multiple-linear-regression-part-3.html#cb25-21" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> thresh.dfb, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-22"><a href="multiple-linear-regression-part-3.html#cb25-22" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span>thresh.dfb, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-23"><a href="multiple-linear-regression-part-3.html#cb25-23" tabindex="-1"></a></span>
+<span id="cb25-24"><a href="multiple-linear-regression-part-3.html#cb25-24" tabindex="-1"></a><span class="do">## Plotting the data for Sex and adding threshold lines</span></span>
+<span id="cb25-25"><a href="multiple-linear-regression-part-3.html#cb25-25" tabindex="-1"></a><span class="fu">plot</span>(DFBETAS[, <span class="st">&quot;Sex&quot;</span>], <span class="at">ylab=</span><span class="st">&quot;Sex&quot;</span>)</span>
+<span id="cb25-26"><a href="multiple-linear-regression-part-3.html#cb25-26" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> thresh.dfb, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-27"><a href="multiple-linear-regression-part-3.html#cb25-27" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span>thresh.dfb, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-28"><a href="multiple-linear-regression-part-3.html#cb25-28" tabindex="-1"></a></span>
+<span id="cb25-29"><a href="multiple-linear-regression-part-3.html#cb25-29" tabindex="-1"></a><span class="do">## Plotting the data for Yrs_From_Dx and adding threshold lines</span></span>
+<span id="cb25-30"><a href="multiple-linear-regression-part-3.html#cb25-30" tabindex="-1"></a><span class="fu">plot</span>(DFBETAS[, <span class="st">&quot;Yrs_From_Dx&quot;</span>], <span class="at">ylab=</span><span class="st">&quot;Yrs_From_Dx&quot;</span>)</span>
+<span id="cb25-31"><a href="multiple-linear-regression-part-3.html#cb25-31" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> thresh.dfb, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-32"><a href="multiple-linear-regression-part-3.html#cb25-32" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="sc">-</span>thresh.dfb, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb25-33"><a href="multiple-linear-regression-part-3.html#cb25-33" tabindex="-1"></a></span>
+<span id="cb25-34"><a href="multiple-linear-regression-part-3.html#cb25-34" tabindex="-1"></a><span class="do">## Setting the plot settings to the default 1 plot</span></span>
+<span id="cb25-35"><a href="multiple-linear-regression-part-3.html#cb25-35" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+<p>Similar to the other plots in this software lesson, you can use this plot to investigate those observations that have “large” influential values, based on the model. For example, you can see that there are several observations for each regression coefficient that have “large” DFBETAs values.</p>
+</div>
+<div id="collinearity-and-multicollinearity" class="section level3 hasAnchor" number="4.2.4">
+<h3><span class="header-section-number">4.2.4</span> Collinearity and multicollinearity<a href="multiple-linear-regression-part-3.html#collinearity-and-multicollinearity" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Another consideration when evaluating model fit is whether there are issues of collinearity or multicollinearity.</p>
+<p><strong>Collinearity</strong></p>
+<p>Collinearity happens when one predictor is highly correlated with another predictor. When there is collinearity, it can make the model unstable and give odd results. To investigate collinearity between predictors, calculate a correlation matrix.</p>
+<ul>
+<li>To create a correlation matrix between predictors, use the <code>cor()</code> function on the dataset and then brackets, <code>[&lt;row&gt;, &lt;column&gt;]</code>, specifying the variable names in the “column” part, after the comma, and using only non-missing observations (<code>use = "pairwise.complete.obs"</code>):</li>
+</ul>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="multiple-linear-regression-part-3.html#cb26-1" tabindex="-1"></a><span class="fu">cor</span>(rheum_arth[ , <span class="fu">c</span>(<span class="st">&quot;AgeGp&quot;</span>, <span class="st">&quot;Sex&quot;</span>, <span class="st">&quot;Yrs_From_Dx&quot;</span>)], <span class="at">use =</span> <span class="st">&quot;pairwise.complete.obs&quot;</span>)</span></code></pre></div>
+<div class="redbox">
+<p><font size="4"><strong>R TIP</strong></font></p>
+<p>Note that the <code>cor()</code> function only works on variables in <code>int</code> or <code>num</code> form. In addition, the function will return <code>NA</code> if there is any missing data, so that is why it was necessary to add the argument <code>use = "pairwise.complete.obs"</code>.</p>
+</div>
+<p>The output displays the correlations between the possible pairs of variables. The correlations along the diagonal of the table are all equal to 1 because each variable is perfectly correlated with itself.You only need to look at the upper triangle OR lower triangle, for the information, since they both present the same values.</p>
+<p><strong>Multicollinearity</strong></p>
+<p>Multicollinearity happens when one predictor is highly correlated with some combination of two or more other predictors. When there is multicollinearity, it can make the coefficient (beta) estimates less precise, leading to less precise inference. This is called “variance inflation”.</p>
+<p>Variance inflation is measured by the Variance Inflation Factor (or VIF.) The variance inflation factor ranges from 1 to infinity. A VIF below 4 indicates the variable is minimally correlated with any other predictors, a VIF between 4 and 10 indicates moderate correlation, and a VIF above 10 indicates high enough correlation to affect the precision of the coefficient estimates and cast doubt on the effectiveness of the inferential results.</p>
+<ul>
+<li>To compute the VIF for each predictor, use the <code>vif()</code> function from the <code>{car}</code> package on the saved <code>lm</code> object (<code>model1</code>):</li>
+</ul>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="multiple-linear-regression-part-3.html#cb27-1" tabindex="-1"></a><span class="fu">vif</span>(model1)</span></code></pre></div>
+<p>The output displays the VIF values for each predictor in the model.</p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="multiple-linear-regression-part-2.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="multiple-linear-regression-part-4.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
